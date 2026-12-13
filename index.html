@@ -17,7 +17,6 @@
         --navy2: #1a2a57;
         --gold: #f2cf7a;
         --gold-d: #b98a2e;
-        --hint: #d5dcf2;
         --emerald: #35c28a;
         --crimson: #ff5a6e;
         --sky: #7fb4ff;
@@ -282,39 +281,6 @@
       }
       .pole.r {
         right: 3vw;
-      }
-
-      #hint {
-        position: fixed;
-        left: 0;
-        right: 0;
-        top: calc(var(--ry) - 190px);
-        text-align: center;
-        z-index: 7;
-        font-family: var(--bn);
-        font-size: clamp(1rem, 2.6vw, 1.5rem);
-        color: var(--hint);
-        padding: 0 5vw;
-        transition: opacity 0.6s;
-        pointer-events: none;
-      }
-      #hint svg {
-        display: block;
-        margin: 10px auto 0;
-        animation: swipe 1.9s ease-in infinite;
-      }
-      @keyframes swipe {
-        0% {
-          transform: translateY(-8px);
-          opacity: 0;
-        }
-        25% {
-          opacity: 1;
-        }
-        100% {
-          transform: translateY(110px);
-          opacity: 0;
-        }
       }
 
       /* ---------- scene 2 : principal ---------- */
@@ -732,7 +698,6 @@
         outline-offset: 3px;
       }
       @media (prefers-reduced-motion: reduce) {
-        #hint svg,
         .rays,
         .orb {
           animation: none;
@@ -861,21 +826,6 @@
       tabindex="0"
       aria-label="ফিতা। কাটতে আঙুল দিয়ে টানুন অথবা Enter চাপুন"
     ></div>
-    <div id="hint">
-      <svg
-        width="34"
-        height="34"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#d5dcf2"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M12 5v14M5 12l7 7 7-7" />
-      </svg>
-    </div>
     <canvas id="fx"></canvas>
     <button id="again" type="button">আবার কাটুন</button>
 
@@ -910,7 +860,6 @@
         var ribbon = document.getElementById("ribbon");
         var title = document.getElementById("title");
         var school = document.getElementById("school");
-        var hint = document.getElementById("hint");
         var again = document.getElementById("again");
         var cv = document.getElementById("fx"),
           ctx = cv.getContext("2d");
@@ -974,9 +923,7 @@
                 oscillator.stop(now + index * 0.09 + 0.3);
               },
             );
-          } catch (error) {
-            // Audio is optional and should never interrupt the ribbon animation.
-          }
+          } catch (error) {}
         }
 
         function balloonBounds() {
@@ -1029,7 +976,6 @@
           title.classList.remove("typing");
           school.classList.remove("show");
           again.classList.remove("show");
-          hint.style.opacity = 1;
         }
 
         function doCut(x) {
@@ -1044,7 +990,6 @@
           void ribbon.offsetWidth;
           l.classList.add("fall");
           r.classList.add("fall");
-          hint.style.opacity = 0;
           var y = ribbon.getBoundingClientRect().top + 48;
           for (var i = 0; i < 40; i++)
             addSpark(
