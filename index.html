@@ -108,6 +108,7 @@
       }
       #title {
         margin: 0;
+        padding: 0.12em 0.08em 0.18em;
         font-weight: 700;
         line-height: 1.05;
         font-size: clamp(2.4rem, 8.5vw, 6rem);
@@ -572,7 +573,7 @@
       .name span {
         display: inline-block;
         margin-right: 0.26em;
-        padding: 0.18em 0;
+        padding: 0.14em 0 0.18em;
         background: linear-gradient(180deg, #fffbe6, var(--gold) 55%, #d9a940);
         -webkit-background-clip: text;
         background-clip: text;
@@ -750,6 +751,43 @@
           flex: none;
           width: 100%;
           max-width: none;
+        }
+      }
+
+      @media (max-height: 600px) {
+        #s2 {
+          gap: clamp(18px, 3vw, 32px);
+          padding: 12px 3vw;
+        }
+        .portrait {
+          height: min(82vh, 520px);
+        }
+        .tag {
+          margin-bottom: 0.5em;
+          font-size: 0.78rem;
+        }
+        .name {
+          margin-bottom: 0.25em;
+          line-height: 1.18;
+        }
+        .rule {
+          margin-bottom: 0.6em;
+        }
+        .chips {
+          gap: 0.35em;
+          margin-bottom: 0.7em;
+        }
+        .chips li {
+          padding: 0.18em 0.7em;
+          font-size: 0.82rem;
+        }
+        .role {
+          font-size: clamp(1.15rem, 3vw, 1.8rem);
+        }
+        .org {
+          margin-top: 0.1em;
+          font-size: clamp(0.78rem, 1.8vw, 1.05rem);
+          line-height: 1.25;
         }
       }
     </style>
